@@ -1,0 +1,27 @@
+Hands-on 4 tracing and redaction evidence
+Captured: 2026-12-04
+Temporary API database: /tmp/netpulse-h4-evidence.db
+
+GET /health with X-Request-ID: lab-h4-health-check
+HTTP 200
+x-request-id: lab-h4-health-check
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+{"status":"ok"}
+
+Workflow device: RTR-401
+POST /devices -> 201
+PATCH online-to-offline -> 200, response X-Request-ID: lab-h4-offline-401
+Repeated offline PATCH -> 200
+GET /alerts -> 200; exactly one alert for RTR-401
+
+Correlated JSON events from the isolated Uvicorn log:
+{"device_id":"RTR-401","status":"offline","event":"device_status_changed","request_id":"lab-h4-offline-401","level":"info","timestamp":"2026-12-04T15:37:46.431101Z"}
+{"device_id":"RTR-401","event":"offline_alert_created","request_id":"lab-h4-offline-401","level":"info","timestamp":"2026-12-04T15:37:46.431229Z"}
+{"method":"PATCH","path":"/devices/RTR-401/status","status_code":200,"duration_ms":21.05,"event":"request_completed","request_id":"lab-h4-offline-401","level":"info","timestamp":"2026-12-04T15:37:46.446542Z"}
+{"method":"GET","path":"/alerts","status_code":200,"duration_ms":3.75,"event":"request_completed","request_id":"lab-h4-offline-401","level":"info","timestamp":"2026-12-04T15:37:46.457109Z"}
+
+Redaction demonstration:
+{"event":"redaction_demo","token":"***","device_id":"RTR-TEST"}
+Focused redaction test: 1 passed. Full backend suite: 16 passed, 1 non-blocking warning.

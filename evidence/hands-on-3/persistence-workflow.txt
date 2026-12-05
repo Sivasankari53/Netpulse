@@ -1,0 +1,18 @@
+Hands-on 3 persistence workflow evidence
+Captured: 2026-12-04
+Evidence API: http://127.0.0.1:8013/docs
+SQLite database: /tmp/netpulse-h3-evidence-20261204.db (temporary, excluded from submission)
+
+Before Uvicorn restart:
+- POST /devices RTR-301 -> HTTP 201
+- POST /devices SW-302 -> HTTP 201
+- GET /devices -> HTTP 200, both devices returned
+- GET /devices/summary -> {"total_devices":2,"online_count":2,"offline_count":0,"device_types":["router","switch"]}
+- PATCH /devices/RTR-301/status {"status":"offline"} -> HTTP 200
+- GET /alerts -> HTTP 200, exactly one alert for RTR-301
+
+After stopping and restarting Uvicorn against the same temporary SQLite URL:
+- GET /devices -> HTTP 200, RTR-301 and SW-302 still present; RTR-301 is offline
+- GET /devices/summary -> {"total_devices":2,"online_count":1,"offline_count":1,"device_types":["router","switch"]}
+
+The main fastapi-react/netpulse.db file was not used or included.

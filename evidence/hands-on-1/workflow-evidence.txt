@@ -1,0 +1,31 @@
+Hands-on 1 live API workflow
+Captured: 2026-12-04
+
+POST /devices
+HTTP 201 Created
+{
+  "device_id": "HO1-EVIDENCE-1796394575",
+  "name": "Hands-on 1 Evidence Router",
+  "device_type": "router",
+  "ip_address": "10.250.6.1",
+  "status": "online"
+}
+
+PATCH /devices/HO1-EVIDENCE-1796394575/status with {"status":"offline"}
+First update: HTTP 200
+Second update: HTTP 200
+
+GET /devices/HO1-EVIDENCE-1796394575
+{
+  "device_id": "HO1-EVIDENCE-1796394575",
+  "name": "Hands-on 1 Evidence Router",
+  "device_type": "router",
+  "ip_address": "10.250.6.1",
+  "status": "offline"
+}
+
+GET /alerts filtered to this device
+Matching alert count: 1
+Alert: Device HO1-EVIDENCE-1796394575 changed from online to offline
+
+Credentials and bearer tokens were not recorded.

@@ -1,0 +1,27 @@
+Hands-on 1 Swagger workflow evidence
+Captured: 2026-12-04
+Evidence server: isolated in-memory Hands-on 1 API, http://127.0.0.1:8011/docs
+
+POST /devices
+HTTP 201 Created
+Request:
+{"device_id":"RTR-101","name":"Branch Router","device_type":"router","ip_address":"192.168.10.101","status":"online"}
+Response:
+{"device_id":"RTR-101","name":"Branch Router","device_type":"router","ip_address":"192.168.10.101","status":"online"}
+
+PATCH /devices/RTR-101/status with {"status":"offline"}
+First update: HTTP 200; response status=offline
+Second update: HTTP 200; response status=offline
+
+GET /alerts
+HTTP 200
+[
+  {
+    "device_id":"RTR-101",
+    "message":"Device RTR-101 changed from online to offline",
+    "timestamp":"2026-12-04T14:49:29.030665Z"
+  }
+]
+Matching alerts: exactly 1
+
+The evidence server uses the existing DeviceService and InMemoryDeviceRepository. It is isolated from the persistent learner database. No passwords or tokens were used.

@@ -1,0 +1,17 @@
+INFO:     Loading environment from '/home/sivasm615/Netpulse/fastapi-react/.env'
+INFO:     Started server process [44626]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8014 (Press CTRL+C to quit)
+{"username": "admin", "role": "admin", "event": "login_succeeded", "request_id": "6dd39a15cab6456391ea2ba7f3fa1d94", "level": "info", "timestamp": "2026-12-04T15:37:46.395191Z"}
+{"method": "POST", "path": "/auth/login", "status_code": 200, "duration_ms": 103.41, "event": "request_completed", "request_id": "6dd39a15cab6456391ea2ba7f3fa1d94", "level": "info", "timestamp": "2026-12-04T15:37:46.396281Z"}
+{"device_id": "RTR-401", "event": "device_registration_requested", "request_id": "2a085db9fa00438186b369990f9b160a", "level": "info", "timestamp": "2026-12-04T15:37:46.406512Z"}
+{"device_id": "RTR-401", "event": "device_registered", "request_id": "2a085db9fa00438186b369990f9b160a", "level": "info", "timestamp": "2026-12-04T15:37:46.409841Z"}
+{"method": "POST", "path": "/devices", "status_code": 201, "duration_ms": 25.9, "event": "request_completed", "request_id": "2a085db9fa00438186b369990f9b160a", "level": "info", "timestamp": "2026-12-04T15:37:46.424056Z"}
+{"device_id": "RTR-401", "status": "offline", "event": "device_status_changed", "request_id": "lab-h4-offline-401", "level": "info", "timestamp": "2026-12-04T15:37:46.431101Z"}
+{"device_id": "RTR-401", "event": "offline_alert_created", "request_id": "lab-h4-offline-401", "level": "info", "timestamp": "2026-12-04T15:37:46.431229Z"}
+{"method": "PATCH", "path": "/devices/RTR-401/status", "status_code": 200, "duration_ms": 21.05, "event": "request_completed", "request_id": "lab-h4-offline-401", "level": "info", "timestamp": "2026-12-04T15:37:46.446542Z"}
+{"device_id": "RTR-401", "status": "offline", "event": "device_status_changed", "request_id": "lab-h4-repeat-401", "level": "info", "timestamp": "2026-12-04T15:37:46.450399Z"}
+{"method": "PATCH", "path": "/devices/RTR-401/status", "status_code": 200, "duration_ms": 3.99, "event": "request_completed", "request_id": "lab-h4-repeat-401", "level": "info", "timestamp": "2026-12-04T15:37:46.451992Z"}
+{"method": "GET", "path": "/alerts", "status_code": 200, "duration_ms": 3.75, "event": "request_completed", "request_id": "lab-h4-offline-401", "level": "info", "timestamp": "2026-12-04T15:37:46.457109Z"}
+{"method": "GET", "path": "/docs", "status_code": 200, "duration_ms": 0.45, "event": "request_completed", "request_id": "9a980372d1194c0eba4477af4335706a", "level": "info", "timestamp": "2026-12-04T15:40:01.479291Z"}

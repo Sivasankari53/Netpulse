@@ -1,0 +1,27 @@
+Hands-on 2 Swagger workflow evidence
+Captured: 2026-12-04
+Evidence server: isolated in-memory H2 API at http://127.0.0.1:8012/docs
+
+POST /devices
+RTR-101 / Branch Router / router / 192.168.10.1 / online -> HTTP 201
+SW-102 / Floor Switch / switch / 192.168.10.2 / online -> HTTP 201
+
+GET /devices -> HTTP 200
+- RTR-101 Branch Router router 192.168.10.1 online
+- SW-102 Floor Switch switch 192.168.10.2 online
+
+GET /devices/summary -> HTTP 200
+{"total_devices":2,"online_count":2,"offline_count":0,"device_types":["router","switch"]}
+
+PATCH /devices/RTR-101/status with {"status":"offline"} -> HTTP 200
+GET /alerts -> HTTP 200
+Exactly one alert for RTR-101: Device RTR-101 changed from online to offline
+
+GET /devices/RTR-101/probe -> HTTP 200
+{"device_id":"RTR-101","reachable":true,"simulated":true}
+
+After stopping and restarting the in-memory evidence process:
+GET /devices -> []
+GET /devices/summary -> {"total_devices":0,"online_count":0,"offline_count":0,"device_types":[]}
+
+This isolated evidence service uses InMemoryDeviceRepository and does not use or modify the persistent SQLite database.

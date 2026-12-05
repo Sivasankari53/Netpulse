@@ -1,0 +1,4 @@
+.password-field{position:relative}
+.password-field input{padding-right:44px}
+.password-toggle{position:absolute;right:4px;top:5px;width:33px;height:33px;border:0;border-radius:4px;background:transparent;color:#73817a;display:grid;place-items:center}
+.password-toggle:hover{background:#eef3ed;color:#255c43}

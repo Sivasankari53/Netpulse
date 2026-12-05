@@ -1,0 +1,16 @@
+Hands-on 5 seed and backend filter evidence
+Captured: 2026-12-04
+Seed database: /tmp/netpulse-h5-evidence-20261204.db (temporary)
+
+First seed run:
+Seed complete: inserted=15, skipped=0, total=15
+Second seed run:
+Seed complete: inserted=0, skipped=15, total=15
+
+Live API backend filters:
+GET /devices?search=Cisco -> HTTP 200: RTR-601,SW-601
+GET /devices?status=offline -> HTTP 200: HO1-EVIDENCE-1796394575,RTR-602,RTR-605,SRV-603,SW-603
+GET /devices?device_type=router -> HTTP 200: HO1-EVIDENCE-1796394575,RTR-601,RTR-602,RTR-603,RTR-604,RTR-605
+GET /devices?status=online&device_type=router -> HTTP 200: RTR-601,RTR-603,RTR-604
+
+The main learner database has an additional prior evidence device, so its counts are not the fresh-seed-only reference totals. The separate seed output above is exactly 15 devices and is repeatable.

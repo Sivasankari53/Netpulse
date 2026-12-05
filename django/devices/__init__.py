@@ -1,0 +1,1 @@
+"""NetPulse device inventory application."""

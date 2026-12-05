@@ -1,0 +1,16 @@
+{% extends 'devices/base.html' %}
+{% block title %}Overview | NetPulse Django{% endblock %}
+{% block content %}
+<section class="heading"><div><p class="eyebrow">MONITORING / DEVICE FLEET</p><h1>Network overview</h1><p class="subhead">A clear read on your connected infrastructure.</p></div><a class="button" href="{{ admin_add_url }}">＋ Add device</a></section>
+<section class="metrics" aria-label="Device summary">
+  <article class="metric"><span>Total devices</span><strong>{{ total_devices }}</strong><small>Across the inventory</small></article>
+  <article class="metric online"><span>Online</span><strong>{{ online_count }}</strong><small>Reporting operational</small></article>
+  <article class="metric offline"><span>Offline</span><strong>{{ offline_count }}</strong><small>Require attention</small></article>
+  <article class="metric locations"><span>Locations</span><strong>{{ location_count }}</strong><small>Distinct sites</small></article>
+</section>
+<section class="section-head"><div><p class="eyebrow">LATEST RECORDS</p><h2>Recent devices</h2></div><a class="quiet-link" href="{% url 'device_list' %}">View inventory →</a></section>
+<section class="table-wrap"><table><thead><tr><th>DEVICE</th><th>TYPE</th><th>LOCATION</th><th>STATUS</th></tr></thead><tbody>
+{% for device in recent_devices %}<tr><td><strong>{{ device.device_name }}</strong><small>{{ device.device_id }}</small></td><td>{{ device.get_device_type_display }}</td><td>{{ device.location }}</td><td><span class="status {{ device.status|lower }}">{{ device.status }}</span></td></tr>
+{% empty %}<tr><td class="empty" colspan="4"><b>Your inventory is clear.</b><span>Add a network device to begin monitoring this workspace.</span></td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

@@ -1,0 +1,11 @@
+$ python -m examples.async_probe_demo
+Sequential probe results:
+  {'device_id': 'RTR-DEMO-1', 'reachable': True, 'simulated': True}
+  {'device_id': 'SW-DEMO-2', 'reachable': True, 'simulated': True}
+  {'device_id': 'SRV-DEMO-3', 'reachable': True, 'simulated': True}
+Sequential elapsed: 0.603s
+Concurrent probe results:
+  {'device_id': 'RTR-DEMO-1', 'reachable': True, 'simulated': True}
+  {'device_id': 'SW-DEMO-2', 'reachable': True, 'simulated': True}
+  {'device_id': 'SRV-DEMO-3', 'reachable': True, 'simulated': True}
+Concurrent elapsed: 0.200s

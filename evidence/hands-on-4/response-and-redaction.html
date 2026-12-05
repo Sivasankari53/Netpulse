@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>H4 Header and Redaction Evidence</title><style>body{margin:0;background:#e8ede8;font:13px Arial;color:#20312b}.frame{max-width:980px;margin:25px auto;background:#fff;border:1px solid #cad6cc;border-radius:7px;overflow:hidden}.bar{background:#20372c;color:#eaf3e9;padding:12px 16px;font:bold 11px monospace}.body{padding:18px}pre{white-space:pre-wrap;background:#f4f7f3;border:1px solid #dfe7df;border-radius:4px;padding:12px;font:11px/1.5 'Courier New',monospace}.section{margin-bottom:20px}.label{color:#247754;font:bold 10px monospace;margin:0 0 7px}</style></head><body><main class="frame"><header class="bar">HANDS-ON 4 / REQUEST ID AND REDACTION</header><section class="body"><div class="section"><p class="label">GET /health with X-Request-ID: lab-h4-health-check</p><pre>HTTP/1.1 200 OK
+x-request-id: lab-h4-health-check
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+
+{"status":"ok"}</pre></div><div class="section"><p class="label">Fake sensitive field passed to redaction processor</p><pre>{"event":"redaction_demo","token":"***","device_id":"RTR-TEST"}
+
+DEMO-DO-NOT-USE is masked; safe device_id remains.</pre></div></section></main></body></html>

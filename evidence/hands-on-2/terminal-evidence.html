@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hands-on 2 Terminal Evidence</title><style>body{margin:0;background:#e8ede8;color:#20312b;font:13px Arial,sans-serif}.wrap{max-width:1000px;margin:32px auto}.panel{background:#fff;border:1px solid #cbd6cc;border-radius:7px;overflow:hidden;margin:0 0 20px;box-shadow:0 8px 28px #173a2914}.bar{height:38px;background:#20312b;color:#e5eee7;display:flex;align-items:center;padding:0 15px;gap:8px;font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:#c8f169}.body{padding:18px 22px}.cmd{font:12px monospace;color:#247754;margin-bottom:12px}pre{margin:0;white-space:pre-wrap;background:#f5f7f4;border:1px solid #e0e7e0;border-radius:4px;padding:13px;font:12px/1.55 'Courier New',monospace;color:#27372e}.pass{font-size:20px;font-weight:bold;color:#207550;margin-bottom:9px}.note{font-size:10px;color:#6b7b71;margin-top:8px}</style></head><body><main class="wrap"><section class="panel"><header class="bar"><i class="dot"></i>NETPULSE / HANDS-ON 2</header><div class="body"><div class="cmd">$ python -m examples.async_probe_demo</div><pre>Sequential probe results:
+  {'device_id': 'RTR-DEMO-1', 'reachable': True, 'simulated': True}
+  {'device_id': 'SW-DEMO-2', 'reachable': True, 'simulated': True}
+  {'device_id': 'SRV-DEMO-3', 'reachable': True, 'simulated': True}
+Sequential elapsed: 0.603s
+Concurrent probe results:
+  {'device_id': 'RTR-DEMO-1', 'reachable': True, 'simulated': True}
+  {'device_id': 'SW-DEMO-2', 'reachable': True, 'simulated': True}
+  {'device_id': 'SRV-DEMO-3', 'reachable': True, 'simulated': True}
+Concurrent elapsed: 0.200s</pre><p class="note">Actual output from running the requested module. Probe is deterministic and simulated.</p></div></section><section class="panel"><header class="bar"><i class="dot"></i>NETPULSE / PYTEST</header><div class="body"><div class="cmd">$ .venv/bin/python -m pytest -q</div><div class="pass">16 passed</div><pre>=============================== warnings summary ===============================
+StarletteDeprecationWarning: The installed Starlette/httpx TestClient integration is deprecated.
+
+16 passed, 1 warning in 3.34s</pre></div></section></main></body></html>

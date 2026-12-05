@@ -1,0 +1,4 @@
+html{scroll-behavior:smooth}
+.nav-item:not(.active):hover{background:#23342e;color:#eef6f0}
+.nav-item:focus-visible{outline:2px solid #c8f169;outline-offset:2px;color:#f5f8f5}
+.nav-item.active{transition:background .16s ease,color .16s ease}

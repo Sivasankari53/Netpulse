@@ -1,0 +1,18 @@
+Hands-on 7 SQLite analytics evidence
+Captured: 2026-12-04
+
+Temporary database seed:
+Seed complete: inserted=15, skipped=0, total=15
+Demo alert seed complete: inserted=4, demo_total=4
+Repeat: inserted=0, demo_total=4
+Backup created before each run under /tmp/netpulse-h7-evidence-20261204.db.*.bak
+
+EXPLAIN QUERY PLAN: grouped device counts
+(7, 0, 0, 'SCAN devices USING INDEX ix_devices_device_type')
+(10, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+
+EXPLAIN QUERY PLAN: alerts per device including zero-alert devices
+(7, 0, 0, 'SCAN devices USING COVERING INDEX sqlite_autoindex_devices_1')
+(9, 0, 0, 'SEARCH alerts USING COVERING INDEX ix_alerts_device_id (device_id=?) LEFT-JOIN')
+
+The main dashboard evidence reflects the current persistent app records; this isolated H7 seed evidence does not alter them.
